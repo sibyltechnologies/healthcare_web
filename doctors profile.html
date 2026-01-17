@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Sarah Johnson - Cardiologist | HealthCare Plus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #0D9488;
+      --secondary: #134E4A;
+      --accent: #F59E0B;
+      --dark: #0F172A;
+      --light: #F0FDFA;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      overflow-x: hidden;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Top Header Marquee */
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    
+    .marquee-content {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+    }
+    
+    .marquee-content:hover {
+      animation-play-state: paused;
+    }
+    
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    /* Logo Animation */
+    .logo-pulse {
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(13, 148, 136, 0)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(13, 148, 136, 0.5)); }
+    }
+    
+    /* Menu Hover Effects */
+    .nav-item {
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .nav-item:hover::after {
+      width: 100%;
+    }
+    
+    .nav-item:hover {
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    
+    /* Dropdown Menu */
+    .dropdown {
+      position: relative;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      min-width: 280px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      padding: 12px;
+      border: 1px solid rgba(13, 148, 136, 0.1);
+    }
+    
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      color: var(--dark);
+    }
+    
+    .dropdown-item:hover {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), rgba(245, 158, 11, 0.1));
+      transform: translateX(8px);
+    }
+    
+    .dropdown-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    
+    /* Medicine Button */
+    .medicine-btn {
+      background: linear-gradient(135deg, var(--accent), #D97706);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      transform-style: preserve-3d;
+    }
+    
+    .medicine-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .medicine-btn:hover::before {
+      left: 100%;
+    }
+    
+    .medicine-btn:hover {
+      transform: translateY(-3px) rotateX(5deg);
+      box-shadow: 0 15px 30px -10px rgba(245, 158, 11, 0.5);
+    }
+    
+    /* Social Icons */
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.1);
+      background: var(--accent);
+    }
+    
+    /* Mobile Menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    
+    /* Profile Hero Section */
+    .profile-hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.1;
+      background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px),
+                        radial-gradient(circle at 80% 80%, white 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: patternMove 20s linear infinite;
+    }
+    
+    @keyframes patternMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+    
+    .profile-card {
+      opacity: 0;
+      animation: slideUp 0.8s ease forwards;
+      animation-delay: 0.2s;
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .profile-avatar-wrapper {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+    }
+    
+    .profile-avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #D97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      border: 6px solid white;
+      box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.3);
+      animation: avatarFloat 3s ease-in-out infinite;
+    }
+    
+    @keyframes avatarFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .profile-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+      border: 4px solid white;
+      animation: badgePulse 2s ease infinite;
+    }
+    
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .stat-badge {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 16px 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .stat-badge:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-4px);
+    }
+    
+    /* Quick Action Buttons */
+    .quick-action-btn {
+      padding: 16px 32px;
+      border-radius: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: none;
+      cursor: pointer;
+    }
+    
+    .quick-action-btn.primary {
+      background: white;
+      color: var(--primary);
+    }
+    
+    .quick-action-btn.primary:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px -10px rgba(245, 158, 11, 0.6);
+    }
+    
+    .quick-action-btn.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .quick-action-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: white;
+      transform: translateY(-4px);
+    }
+    
+    /* Info Cards */
+    .info-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      border: 2px solid transparent;
+      transition: all 0.4s ease;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .info-card:nth-child(1) { animation-delay: 0.1s; }
+    .info-card:nth-child(2) { animation-delay: 0.2s; }
+    .info-card:nth-child(3) { animation-delay: 0.3s; }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .info-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(13, 148, 136, 0.3);
+    }
+    
+    .info-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .info-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+    
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+    
+    .timeline-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), rgba(245, 158, 11, 0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    
+    .timeline-content h4 {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    
+    .timeline-content p {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    
+    .timeline-content span {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    
+    /* Appointment Card */
+    .appointment-card {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 24px;
+      padding: 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      height: fit-content;
+    }
+    
+    .appointment-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: ripple 8s ease-in-out infinite;
+    }
+    
+    @keyframes ripple {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, -20px) scale(1.1); }
+    }
+    
+    .time-slot {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .time-slot:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: white;
+      transform: scale(1.05);
+    }
+    
+    .time-slot.selected {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+      font-weight: 600;
+    }
+    
+    .appointment-input {
+      width: 100%;
+      padding: 14px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .appointment-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .appointment-input:focus {
+      outline: none;
+      border-color: white;
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .appointment-btn {
+      width: 100%;
+      padding: 16px 32px;
+      background: white;
+      color: var(--primary);
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.4s ease;
+    }
+    
+    .appointment-btn:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px -10px rgba(245, 158, 11, 0.6);
+    }
+    
+    /* Review Cards */
+    .review-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      border: 2px solid #f1f5f9;
+      transition: all 0.4s ease;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+    
+    .review-card:nth-child(1) { animation-delay: 0.1s; }
+    .review-card:nth-child(2) { animation-delay: 0.2s; }
+    .review-card:nth-child(3) { animation-delay: 0.3s; }
+    .review-card:nth-child(4) { animation-delay: 0.4s; }
+    
+    .review-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px -10px rgba(13, 148, 136, 0.2);
+    }
+    
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .review-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    
+    .review-author h4 {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    
+    .review-stars {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .review-text {
+      color: #64748b;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+    
+    .review-date {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    
+    /* Tab Navigation */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    
+    .tab-btn {
+      padding: 14px 28px;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+    
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    /* Specialization Tags */
+    .spec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), rgba(245, 158, 11, 0.1));
+      border-radius: 20px;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .spec-tag:hover {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 40px;
+      animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Footer */
+    .footer-social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .footer-social-icon:hover {
+      background: var(--primary);
+      transform: translateY(-4px);
+    }
+    
+    .footer-link {
+      color: #94a3b8;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    
+    .footer-link:hover {
+      color: white;
+      transform: translateX(4px);
+    }
+    
+    /* Dark Theme */
+    body.dark-theme {
+      background: #0F172A;
+    }
+    
+    body.dark-theme #top-header {
+      background: linear-gradient(to right, #020617, #0F172A, #020617);
+    }
+    
+    body.dark-theme #main-header {
+      background: #1E293B;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    body.dark-theme .nav-item {
+      color: #E2E8F0;
+    }
+    
+    body.dark-theme .dropdown-menu {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    body.dark-theme .dropdown-item {
+      color: #E2E8F0;
+    }
+    
+    body.dark-theme .dropdown-item:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+    
+    body.dark-theme #mobile-menu {
+      background: #1E293B;
+    }
+    
+    body.dark-theme .info-card {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    body.dark-theme .info-card-title {
+      color: white;
+    }
+    
+    body.dark-theme .timeline-content h4 {
+      color: white;
+    }
+    
+    body.dark-theme .review-card {
+      background: #1E293B;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    body.dark-theme .review-author h4 {
+      color: white;
+    }
+    
+    body.dark-theme .tab-nav {
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    body.dark-theme .tab-btn {
+      color: #94A3B8;
+    }
+    
+    body.dark-theme .tab-btn:hover,
+    body.dark-theme .tab-btn.active {
+      color: var(--primary);
+    }
+    
+    body.dark-theme .modal-content {
+      background: #1E293B;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .appointment-card {
+        padding: 32px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .profile-avatar-wrapper {
+        width: 140px;
+        height: 140px;
+      }
+      
+      .profile-avatar {
+        width: 140px;
+        height: 140px;
+        font-size: 70px;
+      }
+      
+      .profile-badge {
+        width: 40px;
+        height: 40px;
+      }
+      
+      .stat-badge {
+        padding: 12px 16px;
+      }
+      
+      .info-card {
+        padding: 24px;
+      }
+      
+      .appointment-card {
+        padding: 28px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto"><!-- Top Header -->
+   <div id="top-header" class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-2.5 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+     <div class="geo-shape w-20 h-20 bg-teal-500 top-0 left-10" style="position: absolute; border-radius: 50%; opacity: 0.1; animation: geoFloat 8s ease-in-out infinite;"></div>
+     <div class="geo-shape w-16 h-16 bg-amber-500 top-2 right-20" style="position: absolute; border-radius: 50%; opacity: 0.1; animation: geoFloat 8s ease-in-out infinite; animation-delay: 2s;"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between relative z-10">
+     <div class="hidden md:flex items-center gap-6 text-sm"><a href="mailto:hello@healthcareplus.com" class="flex items-center gap-2 hover:text-amber-400 transition-colors">
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+       </svg> hello@healthcareplus.com </a> <a href="tel:+1234567890" class="flex items-center gap-2 hover:text-teal-400 transition-colors">
+       <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+       </svg> WhatsApp </a>
+     </div>
+     <div class="marquee-container flex-1 mx-8 hidden lg:block">
+      <div class="marquee-content"><span id="marquee-text" class="text-sm"> 🏥 Welcome to HealthCare Plus — Your Trusted Health Partner • ⭐ 24/7 Emergency Services Available • 👨‍⚕️ Over 500+ Expert Doctors • 🔬 State-of-the-Art Diagnostic Labs • 💊 Get Medicines Delivered to Your Doorstep • 📞 Call Now: 1800-HEALTH • 🏥 Welcome to HealthCare Plus — Your Trusted Health Partner • ⭐ 24/7 Emergency Services Available • 👨‍⚕️ Over 500+ Expert Doctors • 🔬 State-of-the-Art Diagnostic Labs • 💊 Get Medicines Delivered to Your Doorstep • 📞 Call Now: 1800-HEALTH • </span>
+      </div>
+     </div>
+     <div class="flex items-center gap-2"><a href="#" class="social-icon">
+       <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+       </svg></a> <a href="#" class="social-icon">
+       <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+       </svg></a> <a href="#" class="social-icon">
+       <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
+       </svg></a> <a href="#" class="social-icon">
+       <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+       </svg></a>
+     </div>
+    </div>
+   </div><!-- Main Header -->
+   <header id="main-header" class="bg-white sticky top-0 z-50 shadow-lg shadow-slate-200/50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="flex items-center justify-between h-20"><a href="#" class="flex items-center gap-3 logo-pulse">
+       <div class="relative">
+        <svg class="w-12 h-12" viewbox="0 0 48 48" fill="none"><defs>
+          <lineargradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#0D9488" />
+           <stop offset="100%" style="stop-color:#134E4A" />
+          </lineargradient>
+         </defs> <circle cx="24" cy="24" r="22" fill="url(#logoGrad)" /> <path d="M24 10v28M10 24h28" stroke="white" stroke-width="4" stroke-linecap="round" /> <circle cx="24" cy="24" r="6" fill="white" fill-opacity="0.3" />
+        </svg>
+        <div class="absolute -top-1 -right-1 w-4 h-4 bg-amber-500 rounded-full flex items-center justify-center">
+         <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+         </svg>
+        </div>
+       </div>
+       <div><span id="logo-text" class="text-2xl font-bold" style="background: linear-gradient(135deg, #0D9488, #F59E0B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">HealthCare Plus</span>
+        <p class="text-xs text-slate-500 -mt-1">Your Health, Our Priority</p>
+       </div></a>
+      <nav class="hidden lg:flex items-center gap-8">
+       <div class="dropdown"><button class="nav-item flex items-center gap-1.5 font-medium text-slate-700 py-6"> Professionals 
+         <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="dropdown-menu"><a href="#" class="dropdown-item"> <span class="dropdown-item-icon">👨‍⚕️</span>
+          <div>
+           <p class="font-semibold text-sm">Doctors</p>
+           <p class="text-xs text-slate-500">500+ Expert Physicians</p>
+          </div></a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon">👩‍⚕���</span>
+          <div>
+           <p class="font-semibold text-sm">Nurses</p>
+           <p class="text-xs text-slate-500">Compassionate Care Team</p>
+          </div></a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon">🧠</span>
+          <div>
+           <p class="font-semibold text-sm">Specialists</p>
+           <p class="text-xs text-slate-500">Advanced Medical Experts</p>
+          </div></a>
+        </div>
+       </div>
+       <div class="dropdown"><button class="nav-item flex items-center gap-1.5 font-medium text-slate-700 py-6"> Hospitals 
+         <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="dropdown-menu"><a href="#" class="dropdown-item"> <span class="dropdown-item-icon">🏥</span>
+          <div>
+           <p class="font-semibold text-sm">Multi-Specialty</p>
+           <p class="text-xs text-slate-500">Comprehensive Healthcare</p>
+          </div></a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon">❤️</span>
+          <div>
+           <p class="font-semibold text-sm">Cardiac Centers</p>
+           <p class="text-xs text-slate-500">Heart Care Excellence</p>
+          </div></a>
+        </div>
+       </div>
+       <div class="dropdown"><button class="nav-item flex items-center gap-1.5 font-medium text-slate-700 py-6"> Labs 
+         <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="dropdown-menu"><a href="#" class="dropdown-item"> <span class="dropdown-item-icon">🔬</span>
+          <div>
+           <p class="font-semibold text-sm">Diagnostic Labs</p>
+           <p class="text-xs text-slate-500">Advanced Testing Facilities</p>
+          </div></a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon">🩸</span>
+          <div>
+           <p class="font-semibold text-sm">Blood Tests</p>
+           <p class="text-xs text-slate-500">Comprehensive Blood Work</p>
+          </div></a>
+        </div>
+       </div>
+       <div class="dropdown"><button class="nav-item flex items-center gap-1.5 font-medium text-slate-700 py-6"> Insurance 
+         <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="dropdown-menu"><a href="#" class="dropdown-item"> <span class="dropdown-item-icon">🛡️</span>
+          <div>
+           <p class="font-semibold text-sm">Health Insurance</p>
+           <p class="text-xs text-slate-500">Comprehensive Coverage</p>
+          </div></a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon">👨‍👩‍👧‍👦</span>
+          <div>
+           <p class="font-semibold text-sm">Family Plans</p>
+           <p class="text-xs text-slate-500">Protection for Everyone</p>
+          </div></a>
+        </div>
+       </div><a href="#" class="nav-item font-medium text-slate-700 py-6">Articles</a>
+      </nav>
+      <div class="flex items-center gap-4"><button class="medicine-btn px-6 py-3 rounded-full text-white font-semibold flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg><span class="hidden sm:inline">Buy Medicine</span> </button> <button id="theme-toggle" class="hidden lg:flex p-3 rounded-full hover:bg-slate-100 transition-all duration-300 hover:scale-110 hover:rotate-180 relative overflow-hidden group">
+        <div class="theme-icon-light">
+         <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
+         </svg>
+        </div>
+        <div class="theme-icon-dark hidden">
+         <svg class="w-5 h-5 text-slate-700" fill="currentColor" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+         </svg>
+        </div></button> <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors">
+        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div>
+    </div>
+   </header><!-- Mobile Menu -->
+   <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white shadow-2xl z-[100] overflow-y-auto">
+    <div class="p-6">
+     <div class="flex items-center justify-between mb-8"><span class="text-xl font-bold" style="background: linear-gradient(135deg, #0D9488, #F59E0B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Menu</span> <button id="close-mobile-menu" class="p-2 rounded-lg hover:bg-slate-100 transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <nav class="space-y-4">
+      <div class="border-b border-slate-100 pb-4">
+       <p class="font-semibold text-slate-800 mb-3">Professionals</p>
+       <div class="space-y-2 pl-4"><a href="#" class="block text-slate-600 hover:text-teal-600 transition-colors">👨‍⚕️ Doctors</a> <a href="#" class="block text-slate-600 hover:text-teal-600 transition-colors">👩‍⚕️ Nurses</a> <a href="#" class="block text-slate-600 hover:text-teal-600 transition-colors">🧠 Specialists</a>
+       </div>
+      </div>
+      <div class="border-b border-slate-100 pb-4">
+       <p class="font-semibold text-slate-800 mb-3">Hospitals</p>
+       <div class="space-y-2 pl-4"><a href="#" class="block text-slate-600 hover:text-teal-600 transition-colors">🏥 Multi-Specialty</a> <a href="#" class="block text-slate-600 hover:text-teal-600 transition-colors">❤️ Cardiac Centers</a>
+       </div>
+      </div><a href="#" class="block font-semibold text-slate-800 py-2">Articles</a>
+     </nav>
+    </div>
+   </div>
+   <div id="mobile-overlay" class="fixed inset-0 bg-black/50 z-[90] opacity-0 pointer-events-none transition-opacity duration-300"></div><!-- Profile Hero Section -->
+   <section class="profile-hero py-16 px-4 relative">
+    <div class="hero-pattern"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+     <div class="profile-card bg-white rounded-3xl p-8 lg:p-12 shadow-2xl">
+      <div class="flex flex-col lg:flex-row gap-8 items-start"><!-- Left: Avatar & Quick Info -->
+       <div class="flex-shrink-0 text-center lg:text-left">
+        <div class="profile-avatar-wrapper">
+         <div class="profile-avatar">
+          👩‍⚕️
+         </div>
+         <div class="profile-badge">
+          <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+         </div>
+        </div>
+        <div class="mt-6 space-y-3">
+         <div class="flex items-center justify-center lg:justify-start gap-2">
+          <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg><span class="text-slate-600">New York, NY</span>
+         </div>
+         <div class="flex items-center justify-center lg:justify-start gap-2">
+          <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg><span class="text-slate-600">(555) 123-4567</span>
+         </div>
+         <div class="flex items-center justify-center lg:justify-start gap-2">
+          <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg><span class="text-slate-600">dr.sarah@healthcare.com</span>
+         </div>
+        </div>
+       </div><!-- Right: Doctor Info -->
+       <div class="flex-1">
+        <h1 id="doctor-name" class="text-4xl lg:text-5xl font-bold text-slate-900 mb-3 font-display">Dr. Sarah Johnson</h1>
+        <p id="doctor-specialty" class="text-2xl text-amber-600 font-semibold mb-2">Cardiologist</p>
+        <p id="doctor-tagline" class="text-lg text-slate-600 mb-6">Your Heart Health Expert</p><!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+         <div class="stat-badge">
+          <div class="text-3xl font-bold text-slate-900 mb-1">
+           15+
+          </div>
+          <div class="text-sm text-slate-600">
+           Years Exp
+          </div>
+         </div>
+         <div class="stat-badge">
+          <div class="text-3xl font-bold text-slate-900 mb-1">
+           2.5k
+          </div>
+          <div class="text-sm text-slate-600">
+           Patients
+          </div>
+         </div>
+         <div class="stat-badge">
+          <div class="flex items-center justify-center gap-1 mb-1"><span class="text-3xl font-bold text-slate-900">4.9</span>
+           <svg class="w-6 h-6 text-amber-500" fill="currentColor" viewbox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+           </svg>
+          </div>
+          <div class="text-sm text-slate-600">
+           Rating
+          </div>
+         </div>
+         <div class="stat-badge">
+          <div class="text-3xl font-bold text-slate-900 mb-1">
+           98%
+          </div>
+          <div class="text-sm text-slate-600">
+           Success Rate
+          </div>
+         </div>
+        </div><!-- Specializations -->
+        <div class="mb-8">
+         <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">Specializations</h3>
+         <div class="flex flex-wrap gap-3"><span class="spec-tag">💓 Heart Disease</span> <span class="spec-tag">🩺 Preventive Cardiology</span> <span class="spec-tag">⚡ Interventional Cardiology</span> <span class="spec-tag">📊 Cardiac Imaging</span>
+         </div>
+        </div><!-- Quick Actions -->
+        <div class="flex flex-wrap gap-4"><button id="book-appointment-btn" class="quick-action-btn primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg> Book Appointment </button> <button class="quick-action-btn secondary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg> Send Message </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Main Content -->
+   <section class="py-16 px-4 bg-gradient-to-br from-slate-50 via-white to-teal-50">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8"><!-- Left Column: Info Cards -->
+      <div class="lg:col-span-2 space-y-8"><!-- Tab Navigation -->
+       <div class="tab-nav"><button class="tab-btn active" data-tab="about">About</button> <button class="tab-btn" data-tab="education">Education</button> <button class="tab-btn" data-tab="experience">Experience</button> <button class="tab-btn" data-tab="reviews">Reviews (248)</button>
+       </div><!-- About Tab -->
+       <div id="about-tab" class="tab-content active">
+        <div class="info-card">
+         <h2 class="info-card-title">
+          <div class="info-card-icon">
+           👨‍⚕️
+          </div> About Dr. Sarah Johnson</h2>
+         <div id="doctor-bio" class="text-slate-600 leading-relaxed space-y-4">
+          <p>Dr. Sarah Johnson is a board-certified cardiologist with over 15 years of experience in diagnosing and treating heart conditions. She specializes in preventive cardiology, interventional procedures, and cardiac imaging.</p>
+          <p>Dr. Johnson completed her medical degree at Harvard Medical School and her cardiology fellowship at Johns Hopkins Hospital. She is passionate about providing personalized, compassionate care to each of her patients.</p>
+          <p>Her areas of expertise include coronary artery disease, heart failure, arrhythmias, and hypertension management. She believes in a holistic approach to cardiac health, emphasizing lifestyle modifications alongside medical treatments.</p>
+         </div>
+        </div>
+       </div><!-- Education Tab -->
+       <div id="education-tab" class="tab-content">
+        <div class="info-card">
+         <h2 class="info-card-title">
+          <div class="info-card-icon">
+           🎓
+          </div> Education &amp; Training</h2>
+         <div class="space-y-4">
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            🎓
+           </div>
+           <div class="timeline-content">
+            <h4>Doctor of Medicine (MD)</h4>
+            <p>Harvard Medical School</p><span>2004 - 2008</span>
+           </div>
+          </div>
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            🏥
+           </div>
+           <div class="timeline-content">
+            <h4>Internal Medicine Residency</h4>
+            <p>Massachusetts General Hospital</p><span>2008 - 2011</span>
+           </div>
+          </div>
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            ❤️
+           </div>
+           <div class="timeline-content">
+            <h4>Cardiology Fellowship</h4>
+            <p>Johns Hopkins Hospital</p><span>2011 - 2014</span>
+           </div>
+          </div>
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            🔬
+           </div>
+           <div class="timeline-content">
+            <h4>Interventional Cardiology Fellowship</h4>
+            <p>Cleveland Clinic</p><span>2014 - 2015</span>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Experience Tab -->
+       <div id="experience-tab" class="tab-content">
+        <div class="info-card">
+         <h2 class="info-card-title">
+          <div class="info-card-icon">
+           💼
+          </div> Professional Experience</h2>
+         <div class="space-y-4">
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            🏥
+           </div>
+           <div class="timeline-content">
+            <h4>Chief of Cardiology</h4>
+            <p>HealthCare Plus Medical Center</p><span>2020 - Present</span>
+           </div>
+          </div>
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            👨‍⚕️
+           </div>
+           <div class="timeline-content">
+            <h4>Senior Cardiologist</h4>
+            <p>New York Heart Institute</p><span>2015 - 2020</span>
+           </div>
+          </div>
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            📚
+           </div>
+           <div class="timeline-content">
+            <h4>Clinical Instructor</h4>
+            <p>Columbia University Medical Center</p><span>2016 - Present</span>
+           </div>
+          </div>
+          <div class="timeline-item">
+           <div class="timeline-icon">
+            🏆
+           </div>
+           <div class="timeline-content">
+            <h4>Awards &amp; Recognition</h4>
+            <p>Top Doctor Award - New York Magazine (2018, 2019, 2021)</p><span>Multiple Years</span>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Reviews Tab -->
+       <div id="reviews-tab" class="tab-content">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div class="review-card">
+          <div class="review-header">
+           <div class="review-avatar">
+            👨
+           </div>
+           <div class="review-author">
+            <h4>Michael Thompson</h4>
+            <div class="review-stars">
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+            </div>
+           </div>
+          </div>
+          <p class="review-text">Dr. Johnson saved my life! Her expertise and caring approach made all the difference during my treatment. She took the time to explain everything clearly and made me feel confident in my care.</p><span class="review-date">2 weeks ago</span>
+         </div>
+         <div class="review-card">
+          <div class="review-header">
+           <div class="review-avatar">
+            👩
+           </div>
+           <div class="review-author">
+            <h4>Jennifer Martinez</h4>
+            <div class="review-stars">
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+            </div>
+           </div>
+          </div>
+          <p class="review-text">Excellent cardiologist! Very thorough and knowledgeable. She listens to your concerns and provides personalized care. I highly recommend Dr. Johnson to anyone needing cardiac care.</p><span class="review-date">1 month ago</span>
+         </div>
+         <div class="review-card">
+          <div class="review-header">
+           <div class="review-avatar">
+            👨
+           </div>
+           <div class="review-author">
+            <h4>Robert Chen</h4>
+            <div class="review-stars">
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+            </div>
+           </div>
+          </div>
+          <p class="review-text">Professional, compassionate, and incredibly skilled. Dr. Johnson performed my angioplasty and the results were excellent. The entire team made me feel safe and cared for throughout the procedure.</p><span class="review-date">2 months ago</span>
+         </div>
+         <div class="review-card">
+          <div class="review-header">
+           <div class="review-avatar">
+            👩
+           </div>
+           <div class="review-author">
+            <h4>Lisa Anderson</h4>
+            <div class="review-stars">
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+             <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewbox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+             </svg>
+            </div>
+           </div>
+          </div>
+          <p class="review-text">Best cardiologist in NYC! Dr. Johnson is patient, thorough, and truly cares about her patients. She helped me understand my condition and create a treatment plan that worked for my lifestyle.</p><span class="review-date">3 months ago</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Right Column: Appointment Card -->
+      <div class="lg:col-span-1">
+       <div class="appointment-card sticky top-24" style="min-height: 600px;">
+        <div class="relative z-10 h-full flex flex-col">
+         <h3 class="text-2xl font-bold mb-2">Book Appointment</h3>
+         <p class="text-white/80 mb-6">Schedule your consultation today</p>
+         <form id="appointment-form" class="space-y-4">
+          <div><label for="patient-name" class="block text-sm font-semibold mb-2">Full Name</label> <input id="patient-name" type="text" placeholder="John Doe" class="appointment-input" required>
+          </div>
+          <div><label for="patient-email" class="block text-sm font-semibold mb-2">Email Address</label> <input id="patient-email" type="email" placeholder="john@example.com" class="appointment-input" required>
+          </div>
+          <div><label for="patient-phone" class="block text-sm font-semibold mb-2">Phone Number</label> <input id="patient-phone" type="tel" placeholder="(555) 123-4567" class="appointment-input" required>
+          </div>
+          <div><label for="appointment-date" class="block text-sm font-semibold mb-2">Preferred Date</label> <input id="appointment-date" type="date" class="appointment-input" required>
+          </div>
+          <div><label class="block text-sm font-semibold mb-3">Preferred Time</label>
+           <div class="grid grid-cols-3 gap-3"><button type="button" class="time-slot" data-time="9:00 AM">9:00 AM</button> <button type="button" class="time-slot" data-time="11:00 AM">11:00 AM</button> <button type="button" class="time-slot" data-time="2:00 PM">2:00 PM</button> <button type="button" class="time-slot" data-time="4:00 PM">4:00 PM</button> <button type="button" class="time-slot" data-time="6:00 PM">6:00 PM</button> <button type="button" class="time-slot" data-time="8:00 PM">8:00 PM</button>
+           </div>
+          </div>
+          <div><label for="appointment-reason" class="block text-sm font-semibold mb-2">Reason for Visit</label> <input id="appointment-reason" type="text" placeholder="Routine checkup, chest pain, etc." class="appointment-input" required>
+          </div><button type="submit" class="appointment-btn">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+           </svg> Confirm Booking </button>
+         </form>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Success Modal -->
+   <div id="success-modal" class="modal-overlay">
+    <div class="modal-content">
+     <div class="success-icon">
+      ✓
+     </div>
+     <h2 class="text-2xl font-bold text-center text-slate-900 mb-3">Appointment Confirmed!</h2>
+     <p class="text-center text-slate-600 mb-6">Your appointment has been successfully booked. We've sent a confirmation email with all the details.</p><button id="close-modal-btn" class="w-full py-3 bg-gradient-to-r from-teal-600 to-teal-700 text-white rounded-lg font-semibold hover:from-teal-700 hover:to-teal-800 transition-all"> Got It </button>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-slate-900 text-white py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+      <div class="lg:col-span-2">
+       <div class="flex items-center gap-3 mb-6">
+        <svg class="w-10 h-10" viewbox="0 0 48 48" fill="none"><defs>
+          <lineargradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#0D9488" />
+           <stop offset="100%" style="stop-color:#F59E0B" />
+          </lineargradient>
+         </defs> <circle cx="24" cy="24" r="22" fill="url(#footerLogoGrad)" /> <path d="M24 10v28M10 24h28" stroke="white" stroke-width="4" stroke-linecap="round" /> <circle cx="24" cy="24" r="6" fill="white" fill-opacity="0.3" />
+        </svg><span class="text-2xl font-bold">HealthCare Plus</span>
+       </div>
+       <p class="text-slate-400 mb-6 leading-relaxed">Your trusted partner in healthcare. We connect patients with the best medical professionals and provide world-class healthcare services.</p>
+       <div class="flex items-center gap-3"><a href="#" class="footer-social-icon">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+         </svg></a> <a href="#" class="footer-social-icon">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+         </svg></a> <a href="#" class="footer-social-icon">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
+         </svg></a> <a href="#" class="footer-social-icon">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+         </svg></a>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+       <ul class="space-y-3">
+        <li><a href="#" class="footer-link">About Us</a></li>
+        <li><a href="#" class="footer-link">Our Doctors</a></li>
+        <li><a href="#" class="footer-link">Services</a></li>
+        <li><a href="#" class="footer-link">Hospitals</a></li>
+        <li><a href="#" class="footer-link">Contact</a></li>
+       </ul>
+      </div>
+      <div>
+       <h3 class="text-lg font-bold mb-6">Services</h3>
+       <ul class="space-y-3">
+        <li><a href="#" class="footer-link">Book Appointment</a></li>
+        <li><a href="#" class="footer-link">Lab Tests</a></li>
+        <li><a href="#" class="footer-link">Buy Medicine</a></li>
+        <li><a href="#" class="footer-link">Health Records</a></li>
+        <li><a href="#" class="footer-link">Insurance</a></li>
+       </ul>
+      </div>
+      <div>
+       <h3 class="text-lg font-bold mb-6">Contact Us</h3>
+       <ul class="space-y-4">
+        <li class="flex items-start gap-3">
+         <svg class="w-5 h-5 text-teal-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg><span class="text-slate-400 text-sm">123 Healthcare Street, Medical District, City 12345</span></li>
+        <li class="flex items-center gap-3">
+         <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+         </svg><span class="text-slate-400 text-sm">1800-HEALTH-PLUS</span></li>
+        <li class="flex items-center gap-3">
+         <svg class="w-5 h-5 text-teal-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg><span class="text-slate-400 text-sm">hello@healthcareplus.com</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-slate-400 text-sm">© 2024 HealthCare Plus. All rights reserved.</p>
+      <div class="flex items-center gap-6"><a href="#" class="text-slate-400 hover:text-white text-sm transition-colors">Privacy Policy</a> <a href="#" class="text-slate-400 hover:text-white text-sm transition-colors">Terms of Service</a> <a href="#" class="text-slate-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      logo_text: 'HealthCare Plus',
+      marquee_text: '🏥 Welcome to HealthCare Plus — Your Trusted Health Partner • ⭐ 24/7 Emergency Services Available • 👨‍⚕️ Over 500+ Expert Doctors • 🔬 State-of-the-Art Diagnostic Labs • 💊 Get Medicines Delivered to Your Doorstep • 📞 Call Now: 1800-HEALTH •',
+      doctor_name: 'Dr. Sarah Johnson',
+      doctor_specialty: 'Cardiologist',
+      doctor_tagline: 'Your Heart Health Expert',
+      doctor_bio: 'Dr. Sarah Johnson is a board-certified cardiologist with over 15 years of experience in diagnosing and treating heart conditions. She specializes in preventive cardiology, interventional procedures, and cardiac imaging.\n\nDr. Johnson completed her medical degree at Harvard Medical School and her cardiology fellowship at Johns Hopkins Hospital. She is passionate about providing personalized, compassionate care to each of her patients.\n\nHer areas of expertise include coronary artery disease, heart failure, arrhythmias, and hypertension management. She believes in a holistic approach to cardiac health, emphasizing lifestyle modifications alongside medical treatments.',
+      primary_color: '#0D9488',
+      secondary_color: '#134E4A',
+      accent_color: '#F59E0B',
+      text_color: '#0F172A',
+      background_color: '#F0FDFA'
+    };
+    
+    let selectedTime = null;
+    
+    function setupMobileMenu() {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('close-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const overlay = document.getElementById('mobile-overlay');
+      
+      function openMenu() {
+        mobileMenu.classList.add('open');
+        overlay.style.opacity = '1';
+        overlay.style.pointerEvents = 'auto';
+        document.body.style.overflow = 'hidden';
+      }
+      
+      function closeMenu() {
+        mobileMenu.classList.remove('open');
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+        document.body.style.overflow = '';
+      }
+      
+      if (menuBtn) menuBtn.addEventListener('click', openMenu);
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (overlay) overlay.addEventListener('click', closeMenu);
+    }
+    
+    function setupTabs() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+          
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          tabContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === `${targetTab}-tab`) {
+              content.classList.add('active');
+            }
+          });
+        });
+      });
+    }
+    
+    function setupTimeSlots() {
+      const timeSlots = document.querySelectorAll('.time-slot');
+      
+      timeSlots.forEach(slot => {
+        slot.addEventListener('click', () => {
+          timeSlots.forEach(s => s.classList.remove('selected'));
+          slot.classList.add('selected');
+          selectedTime = slot.getAttribute('data-time');
+        });
+      });
+    }
+    
+    function setupAppointmentForm() {
+      const form = document.getElementById('appointment-form');
+      const modal = document.getElementById('success-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        if (!selectedTime) {
+          const timeSlotSection = document.querySelector('.time-slot').parentElement.parentElement;
+          timeSlotSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          const tempMessage = document.createElement('div');
+          tempMessage.textContent = 'Please select a time slot';
+          tempMessage.style.cssText = 'background: rgba(239, 68, 68, 0.9); color: white; padding: 12px 20px; border-radius: 10px; margin-top: 12px; font-size: 14px; font-weight: 600; text-align: center;';
+          timeSlotSection.appendChild(tempMessage);
+          
+          setTimeout(() => tempMessage.remove(), 3000);
+          return;
+        }
+        
+        modal.classList.add('active');
+        form.reset();
+        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+        selectedTime = null;
+      });
+      
+      closeModalBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+      
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+      
+      const bookBtn = document.getElementById('book-appointment-btn');
+      if (bookBtn) {
+        bookBtn.addEventListener('click', () => {
+          const appointmentCard = document.querySelector('.appointment-card');
+          appointmentCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+    
+    async function onConfigChange(config) {
+      const logoText = document.getElementById('logo-text');
+      if (logoText) {
+        logoText.textContent = config.logo_text || defaultConfig.logo_text;
+      }
+      
+      const marqueeText = document.getElementById('marquee-text');
+      if (marqueeText) {
+        const text = config.marquee_text || defaultConfig.marquee_text;
+        marqueeText.innerHTML = text + ' ' + text;
+      }
+      
+      const doctorName = document.getElementById('doctor-name');
+      if (doctorName) {
+        doctorName.textContent = config.doctor_name || defaultConfig.doctor_name;
+      }
+      
+      const doctorSpecialty = document.getElementById('doctor-specialty');
+      if (doctorSpecialty) {
+        doctorSpecialty.textContent = config.doctor_specialty || defaultConfig.doctor_specialty;
+      }
+      
+      const doctorTagline = document.getElementById('doctor-tagline');
+      if (doctorTagline) {
+        doctorTagline.textContent = config.doctor_tagline || defaultConfig.doctor_tagline;
+      }
+      
+      const doctorBio = document.getElementById('doctor-bio');
+      if (doctorBio) {
+        const bio = config.doctor_bio || defaultConfig.doctor_bio;
+        const paragraphs = bio.split('\n\n').filter(p => p.trim());
+        doctorBio.innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
+      }
+      
+      const root = document.documentElement;
+      root.style.setProperty('--primary', config.primary_color || defaultConfig.primary_color);
+      root.style.setProperty('--secondary', config.secondary_color || defaultConfig.secondary_color);
+      root.style.setProperty('--accent', config.accent_color || defaultConfig.accent_color);
+      root.style.setProperty('--dark', config.text_color || defaultConfig.text_color);
+      root.style.setProperty('--light', config.background_color || defaultConfig.background_color);
+    }
+    
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['logo_text', config.logo_text || defaultConfig.logo_text],
+        ['marquee_text', config.marquee_text || defaultConfig.marquee_text],
+        ['doctor_name', config.doctor_name || defaultConfig.doctor_name],
+        ['doctor_specialty', config.doctor_specialty || defaultConfig.doctor_specialty],
+        ['doctor_tagline', config.doctor_tagline || defaultConfig.doctor_tagline],
+        ['doctor_bio', config.doctor_bio || defaultConfig.doctor_bio]
+      ]);
+    }
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    function setupThemeToggle() {
+      const themeToggle = document.getElementById('theme-toggle');
+      const lightIcon = document.querySelector('.theme-icon-light');
+      const darkIcon = document.querySelector('.theme-icon-dark');
+      
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-theme');
+        if (lightIcon) lightIcon.classList.add('hidden');
+        if (darkIcon) darkIcon.classList.remove('hidden');
+      }
+      
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          document.body.classList.toggle('dark-theme');
+          
+          const isDark = document.body.classList.contains('dark-theme');
+          
+          if (lightIcon && darkIcon) {
+            if (isDark) {
+              lightIcon.classList.add('hidden');
+              darkIcon.classList.remove('hidden');
+            } else {
+              lightIcon.classList.remove('hidden');
+              darkIcon.classList.add('hidden');
+            }
+          }
+          
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+      }
+    }
+    
+    function setupStickyHeader() {
+      const header = document.getElementById('main-header');
+      let lastScroll = 0;
+      
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 100) {
+          header.style.boxShadow = '0 10px 30px -10px rgba(0, 0, 0, 0.2)';
+        } else {
+          header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+        }
+        
+        lastScroll = currentScroll;
+      });
+    }
+    
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dateInput = document.getElementById('appointment-date');
+    if (dateInput) {
+      dateInput.min = tomorrow.toISOString().split('T')[0];
+    }
+    
+    setupMobileMenu();
+    setupThemeToggle();
+    setupStickyHeader();
+    setupTabs();
+    setupTimeSlots();
+    setupAppointmentForm();
+    onConfigChange(defaultConfig);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bed2e3504b4fcdf',t:'MTc2ODU2MTk3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
